@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — The Power Response System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e11d48;
+    --red-border: rgba(225,29,72,0.25);
+    --red-dim: rgba(225,29,72,0.08);
+    --navy: #0f172a;
+    --card: #111827;
+    --card2: #1e293b;
+    --white: #ffffff;
+    --muted: #94a3b8;
+    --muted2: rgba(255,255,255,0.65);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  .top-nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 56px;
+    background: rgba(15,23,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(225,29,72,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    z-index: 99;
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--red); }
+
+  .nav-back {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .nav-back:hover { color: var(--white); }
+  .nav-back::before { content: '←'; color: var(--red); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    padding: 140px 24px 72px;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    background: radial-gradient(ellipse, rgba(225,29,72,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .page-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-dim);
+    border: 1px solid var(--red-border);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 80px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  .hero-divider {
+    width: 48px; height: 2px;
+    background: var(--red);
+    margin: 28px auto 0;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    position: relative; z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+
+  /* ── SECTION BLOCKS ── */
+  .policy-section {
+    margin-bottom: 40px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+
+  .policy-section:hover {
+    border-color: rgba(225,29,72,0.2);
+  }
+
+  .policy-section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    background: rgba(225,29,72,0.04);
+  }
+
+  .section-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: rgba(225,29,72,0.3);
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .policy-section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .policy-section-body {
+    padding: 28px 32px;
+  }
+
+  .policy-section-body p {
+    font-size: 15px;
+    color: var(--muted2);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+
+  .policy-section-body p:last-child { margin-bottom: 0; }
+
+  .policy-section-body ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 0;
+  }
+
+  .policy-section-body ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--muted2);
+    line-height: 1.6;
+  }
+
+  .policy-section-body ul li::before {
+    content: '→';
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 13px;
+  }
+
+  .policy-section-body strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: var(--red-dim);
+    border: 1px solid var(--red-border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.7;
+  }
+
+  .highlight-box strong { color: var(--white); }
+
+  /* ── CONTACT BOX ── */
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--red-border);
+    border-radius: 6px;
+    padding: 40px 36px;
+    text-align: center;
+    margin-top: 48px;
+    box-shadow: 0 0 60px rgba(225,29,72,0.05);
+  }
+
+  .contact-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .contact-box p {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .contact-box a {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .contact-box a:hover { background: #be123c; transform: translateY(-2px); }
+
+  /* ── LAST UPDATED ── */
+  .last-updated {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .last-updated::before {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+
+  /* ── GOLD RULE ── */
+  .gold-rule {
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(225,29,72,0.2), transparent);
+    border: none; margin: 0;
+    position: relative; z-index: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.15);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative; z-index: 1;
+  }
+  footer a { color: rgba(225,29,72,0.35); text-decoration: none; }
+  footer a:hover { color: var(--red); }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .top-nav { padding: 0 16px; }
+    .policy-section-header { padding: 20px 20px; }
+    .policy-section-body { padding: 22px 20px; }
+    .contact-box { padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top-nav">
+  <a href="power-response-landing.html" class="nav-logo">Power<span>Response</span></a>
+  <a href="power-response-landing.html" class="nav-back">Back to Main Page</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="page-tag">Legal</div>
+  <h1>Privacy Policy</h1>
+  <p>How we collect, use, and protect your information</p>
+  <div class="hero-divider"></div>
+</div>
+
+<hr class="gold-rule">
+
+<!-- CONTENT -->
+<div class="content">
+
+  <div class="last-updated">Last updated: January 2025</div>
+
+  <!-- 1 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">01</div>
+      <h2>Who We Are</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>This Privacy Policy applies to <strong>The Power Response System</strong> and covers the website where this policy is displayed.</p>
+      <p>We sell a digital product — an ebook called <strong>The Power Response System</strong> — for a one-time payment of $19. This policy explains what personal information we collect when you visit our site or purchase our product, and exactly how we use it.</p>
+      <p>If you have any questions about this policy, see the contact section at the bottom of this page.</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">02</div>
+      <h2>What Information We Collect</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>We only collect information you voluntarily provide to us. This includes:</p>
+      <ul>
+        <li><strong>Email address</strong> — entered in the form on our sales page before checkout</li>
+        <li><strong>Payment information</strong> — collected by our third-party payment processor (we never see or store your card details directly)</li>
+        <li><strong>Name</strong> — if provided during the checkout process</li>
+      </ul>
+      <p>We do not collect sensitive personal data such as government IDs, financial records beyond what's needed to process your payment, or any data from minors under the age of 16.</p>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">03</div>
+      <h2>How We Use Your Information</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>Your information is used for the following purposes only:</p>
+      <ul>
+        <li><strong>Delivering your purchase</strong> — we use your email to send you the ebook after a successful payment</li>
+        <li><strong>Follow-up communication</strong> — if you entered your email but did not complete a purchase, we may send you one or more follow-up emails to understand why and offer support</li>
+        <li><strong>Customer support</strong> — to respond to any questions or issues you raise with us</li>
+        <li><strong>Product updates</strong> — to notify you of any significant updates to the product you purchased</li>
+      </ul>
+      <div class="highlight-box">
+        <strong>We do not sell, rent, or trade your email address or any personal data to third parties.</strong> We do not use your information for advertising on other platforms.
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">04</div>
+      <h2>Email Communications</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>By submitting your email address on our site, you agree to receive emails from us related to your purchase and our products. Every email we send includes an <strong>unsubscribe link</strong> at the bottom.</p>
+      <p>You can opt out of our emails at any time by:</p>
+      <ul>
+        <li>Clicking the unsubscribe link in any email we send</li>
+        <li>Contacting us directly and requesting removal</li>
+      </ul>
+      <p>We do not send unsolicited spam. If you did not enter your email on our site, we have no way to contact you.</p>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">05</div>
+      <h2>Payment Processing</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>All payments are processed by a secure, third-party payment processor. We do <strong>not</strong> store your credit card number, CVV, or any sensitive financial data on our servers.</p>
+      <p>Your payment is handled entirely by the payment processor, which operates under its own privacy policy and security standards. We only receive confirmation that a payment was successful, along with your email address so we can deliver your product.</p>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">06</div>
+      <h2>Cookies &amp; Tracking</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>Our website may use basic browser storage (such as <strong>localStorage</strong>) to temporarily save information like your email address while you move from our sales page to the checkout page. This data is stored locally in your browser and is not transmitted to any external server by us.</p>
+      <p>We may also use standard analytics tools to understand how visitors use our site (e.g. which sections are read, how long visitors stay). This data is aggregated and anonymous — it cannot be used to identify you personally.</p>
+      <p>We do not run advertising pixels or retargeting trackers on this site.</p>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">07</div>
+      <h2>Data Retention</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>We retain your email address for as long as necessary to:</p>
+      <ul>
+        <li>Deliver the product you purchased</li>
+        <li>Provide customer support if needed</li>
+        <li>Comply with legal obligations</li>
+      </ul>
+      <p>If you request deletion of your data, we will remove your email from our records within <strong>30 days</strong>, unless we are legally required to retain it.</p>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">08</div>
+      <h2>Your Rights</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>Regardless of where you are located, you have the right to:</p>
+      <ul>
+        <li><strong>Access</strong> — request a copy of the personal data we hold about you</li>
+        <li><strong>Correction</strong> — ask us to correct inaccurate information</li>
+        <li><strong>Deletion</strong> — request that we delete your personal data</li>
+        <li><strong>Opt-out</strong> — unsubscribe from our emails at any time</li>
+        <li><strong>Portability</strong> — request your data in a portable format</li>
+      </ul>
+      <p>To exercise any of these rights, contact us using the details in the section below. We will respond within 30 days.</p>
+    </div>
+  </div>
+
+  <!-- 9 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">09</div>
+      <h2>Third-Party Links</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>Our site may contain links to third-party websites (such as our payment processor). Once you leave our site, this Privacy Policy no longer applies. We encourage you to read the privacy policy of any third-party site you visit.</p>
+      <p>We are not responsible for the content or privacy practices of any external sites.</p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <div class="policy-section reveal">
+    <div class="policy-section-header">
+      <div class="section-num">10</div>
+      <h2>Changes to This Policy</h2>
+    </div>
+    <div class="policy-section-body">
+      <p>We may update this Privacy Policy from time to time. When we do, we will update the <strong>"Last updated"</strong> date at the top of this page. We encourage you to review this page periodically.</p>
+      <p>Continued use of our site after changes are posted means you accept the updated policy.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="contact-box reveal">
+    <h3>Questions or Requests?</h3>
+    <p>If you have any questions about this Privacy Policy, want to request access to your data, or want your data deleted — reach out to us directly.</p>
+    <a href="mailto:contact@powerresponsesystem.com">Contact Us →</a>
+  </div>
+
+</div>
+
+<hr class="gold-rule">
+
+<footer>
+  <p>© 2025 The Power Response System · All rights reserved</p>
+  <p style="margin-top:6px;">
+    <a href="power-response-landing.html">Home</a>
+    &nbsp;·&nbsp;
+    <a href="#">Privacy Policy</a>
+  </p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
